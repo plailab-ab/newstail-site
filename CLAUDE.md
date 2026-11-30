@@ -11,5 +11,5 @@ appens repo. Standarden för alla appar: Claude Doc "Appuppsättning by the book
 - Git-namn: "Claude (via Joel)" eller "Claude (via Jimmy)".
 - Prata enkelt: svenska, kort, inget kodspråk, klick-för-klick.
 - Säkerhetsuppdateringar: uppdatera, bygg före och efter och jämför sidorna – som pull request.
-- Rymden (`src/space/`) kopieras från appen med `scripts/sync-orb.sh` – redigera den aldrig här.
+- Rymden (`src/space/`) och färgerna/måtten (`src/styles/tokens.css`) kopieras från appen med `scripts/sync-orb.sh` – redigera dem aldrig här. Nytt värde läggs till i appen först (designsystemet, `docs/DESIGNSYSTEM.md` i appens repo).
 - **Repot är publikt:** aldrig nycklar, kunddata eller interna dokument här.

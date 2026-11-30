@@ -1,27 +1,15 @@
 /*
  * Newstail – sajten. Samma kontrakt som appen och admin: helt svart rum, färgen bor i
  * stjärnorna och klotet, inga kort/rutor, hårlinjer bara mellan sektioner, EN ljus knapp.
+ * Färger och mått: tokens.css – en exakt kopia av appens src/styles/tokens.css (scripts/sync-orb.sh).
+ * Ändra dem aldrig här; nytt värde läggs till i appen först.
  */
+@import "./tokens.css";
 :root {
-  --bg: #000000;
-  --surface: #111318;
-  --surface-2: rgba(236, 239, 244, 0.06);
-  --ink: #eceff4;
-  --ink-2: #9ba7b7;
-  --ink-3: #7c8899;
-  --line: rgba(236, 239, 244, 0.12);
-  --line-soft: rgba(236, 239, 244, 0.07);
-  --glow: #a9bcd6;
-  --glow-deep: #dde7f2;
-  --ok: #63b573;
-  --radius-pill: 999px;
-  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.45);
-  --shadow-soft-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  /* Färger, radier, skuggor och tider kommer från appen (tokens.css ovan). Här bara det som är sajtens. */
   /* Apple får systemets SF; alla andra Inter (självhostad), så sajten ser likadan ut överallt. */
   --font-sans:
     -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Variable", Inter, system-ui, sans-serif;
-  --play-bg: rgba(221, 231, 242, 0.92);
-  --play-ink: #0b0f17;
   --gutter: 20px;
   --max: 1160px;
   --nav-h: 64px;
