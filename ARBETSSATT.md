@@ -22,6 +22,6 @@ Kort version för sajten. De fullständiga reglerna för samarbetet står i `doc
 
 - `main` är spärrad: bara via pull request med grön kontroll, ingen force-push. Inget krav på godkännande.
 - Krockar löses i grenen så att båda ändringarna blir kvar.
-- Klotet och stjärnorna (`src/space/`) kopieras från appen med `scripts/sync-orb.sh`, i en egen pull request.
+- Klotet och stjärnorna (`src/space/`) och färgerna/måtten (`src/styles/tokens.css`) kopieras från appen med `scripts/sync-orb.sh`, i en egen pull request. Appens kontroll varnar när sajten ligger efter.
 - Säkerhetsuppdateringar (även Dependabots): bygg och jämför sidorna före och efter, slå ihop som vanligt.
 - Repot är publikt: aldrig nycklar, kunddata eller interna dokument här.

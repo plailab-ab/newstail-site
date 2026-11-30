@@ -1,0 +1,96 @@
+/*
+ * Newstail – färger och mått. EN källa (designsystemet, #409).
+ * Appen och admin läser filen via src/styles.css; sajten (plailab-ab/newstail-site) får en exakt
+ * kopia med scripts/sync-orb.sh. Ändra bara här – aldrig kopian i sajten, aldrig fasta värden i vyer.
+ * Beskrivningen av varje värde: Design System-sidan "Newstail" och docs/DESIGNSYSTEM.md.
+ */
+
+/*
+ * Newstail – designkontrakt "Gryning" (regel 7 i docs/ARKITEKTUR.md, beslut 2026-09-10).
+ * EN färg, EN känsla: natt med ett blågrått gryningsljus. Mörkt, mjukt, inga hårda kanter.
+ * De gamla skalorna (Sand/Bläck/Kobolt) är skrotade. Tokennamnen behålls så att alla vyer följer med.
+ */
+
+:root {
+  /* Rymden (Joel 2026-09-24): helt svart. Färgen bor i stjärnorna och klotet. */
+  --bone: #000000; /* mörkaste grunden (heter bone av historiska skäl) */
+  --bone-2: #000000;
+  --bg: #000000;
+  --surface: #111318; /* fält, kort, ark – neutral, inte blå, mot rent svart */
+  --surface-2: rgba(236, 239, 244, 0.06);
+
+  /* Text */
+  --ink: #eceff4;
+  --ink-2: #9ba7b7; /* 8.6:1 mot svart – sekundär text */
+  --ink-3: #7c8899; /* 5.2:1 mot surface – den tystaste tonen, fortfarande AA */
+  --line: rgba(236, 239, 244, 0.12);
+  --line-soft: rgba(236, 239, 244, 0.07); /* admin-webbens hårlinjer mellan rader */
+  /* Chips och val (D1, 2026-10-23): samma ljus överallt i appen. */
+  --chip-line: rgba(236, 239, 244, 0.13);
+  --chip-on-bg: rgba(236, 239, 244, 0.13);
+  --chip-on-line: rgba(236, 239, 244, 0.38);
+  /* Fältet (D1): EN variant i appen – den mörka rutan. Admin behåller sin linje. */
+  --field-line: rgba(236, 239, 244, 0.1);
+  --field-focus: rgba(169, 188, 214, 0.55);
+
+  /* Gryningen – enda kulören */
+  --glow: #a9bcd6;
+  --glow-deep: #dde7f2;
+  --dawn-light: 169, 188, 214; /* rgb-tripplar för canvas */
+  --dawn-core: 221, 231, 242;
+  --dawn-ink: #000000; /* svart text i solens kärna – läser bäst mot ljuset (Joel 2026-09-16) */
+
+  /* Internt (Joel 2026-09-30): företagets egna nyheter bär en varm bärnstensfärg – det enda
+     varma i rymden, så de syns direkt, och långt från quizens lila/turkos. */
+  --inside: #f2b56b;
+  --inside-deep: #ffd9a3;
+  /* Etiketterna över rubrikerna i hemvyn (Joel 2026-10-02): bransch och egna intressen har
+     var sin dämpad ton – bara etiketten, bubblan är neutral ("för mycket färg"). */
+  --kind-radar: oklch(0.76 0.045 225);
+  --kind-track: oklch(0.74 0.045 310);
+
+  /* Funktionell status */
+  --ok: #63b573;
+  --alert: #d4756b;
+
+  /* Semantiska roller */
+  --background: var(--bone);
+  --foreground: var(--ink);
+  --border: var(--line);
+  --muted: var(--ink-2);
+  --subtle: var(--ink-3);
+
+  /* Form */
+  --radius-sheet: 28px;
+  --radius-card: 30px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-soft-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
+
+  /* Ljusa knappar i mörkret – signaturen (onboarding m.fl.) */
+  --play-bg: rgba(221, 231, 242, 0.92);
+  --play-ink: #0b0f17;
+
+  /* Rörelsetrappan (designgranskningen 2026-10-22). Alla UI-övergångar använder de här –
+     inga egna tider eller kurvor i komponenterna. Scenens avsiktliga koreografi (klotets
+     födsel, färgskiftet, gestdemon) och slingor (andning, skimmer) har egna tider.
+     press  – trycket in (släppet går på std)
+     quick  – små toningar, färg, ikoner
+     std    – standard: knappar, rader, in/ut i en vy
+     panel  – paneler, ark, vyer som byts
+     slow   – stora toningar
+     scene  – koreografi som ska ses (vågor, intåg) */
+  --dur-press: 80ms;
+  --dur-quick: 180ms;
+  --dur-std: 280ms;
+  --dur-panel: 420ms;
+  --dur-slow: 600ms;
+  --dur-scene: 900ms;
+
+  color-scheme: dark;
+}
