@@ -105,7 +105,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Villkor",
       metaTitle: "Villkor | Newstail",
       metaDescription: "Villkoren för Newstail: provperiod, pris, betalning, uppsägning och ansvar.",
-      updated: "Senast uppdaterad 12 november 2026",
+      updated: "Senast uppdaterad 3 december 2026",
       sections: [
         { id: "parter", h: "Parter", html: "<p>Avtalet gäller mellan Plailab AB (org.nr 559284-2610), som tillhandahåller Newstail, och företaget som registrerar sig (kunden).</p>" },
         { id: "tjansten", h: "Tjänsten", html: "<p>Newstail ger varje medarbetare en personlig nyhetssändning i en app för iPhone, och kunden ett sätt att publicera interna budskap och se aggregerade siffror.</p>" },
@@ -122,7 +122,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Terms",
       metaTitle: "Terms | Newstail",
       metaDescription: "The terms for Newstail: trial, price, payment, cancellation and liability.",
-      updated: "Last updated 12 November 2026",
+      updated: "Last updated 3 December 2026",
       sections: [
         { id: "parties", h: "Parties", html: "<p>The agreement is between Plailab AB (reg. no. 559284-2610), which provides Newstail, and the company that signs up (the customer).</p>" },
         { id: "service", h: "The service", html: "<p>Newstail gives every employee a personal news broadcast in an iPhone app, and the customer a way to publish internal messages and see aggregated figures.</p>" },
@@ -141,7 +141,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "PUB-avtal",
       metaTitle: "PUB-avtal – personuppgiftsbiträdesavtal | Newstail",
       metaDescription: "Personuppgiftsbiträdesavtalet för Newstail: vad vi behandlar för er räkning, underbiträden, säkerhet och radering.",
-      updated: "Senast uppdaterad 12 november 2026",
+      updated: "Senast uppdaterad 3 december 2026",
       short: {
         h: "Kort version",
         items: ["Ni är ansvariga, vi är biträde.", "Vi behandlar bara för att leverera tjänsten.", "Underbiträdena står listade nedan.", "Allt raderas när ni slutar."],
@@ -160,7 +160,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Data processing agreement",
       metaTitle: "DPA – data processing agreement | Newstail",
       metaDescription: "The data processing agreement for Newstail: what we process on your behalf, sub-processors, security and deletion.",
-      updated: "Last updated 12 November 2026",
+      updated: "Last updated 3 December 2026",
       short: {
         h: "The short version",
         items: ["You are the controller, we are the processor.", "We only process to deliver the service.", "The sub-processors are listed below.", "Everything is deleted when you leave."],
