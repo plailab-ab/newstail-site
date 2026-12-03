@@ -178,8 +178,13 @@ export default function Space({ orb: showOrb = true }: { orb?: boolean }) {
       tilt.x += (tx - tilt.x) * 0.15;
       tilt.y += (ty - tilt.y) * 0.15;
     };
-    const D = DeviceOrientationEvent as unknown as { requestPermission?: unknown };
-    if (typeof D.requestPermission !== "function") {
+    // Äldre Safari på Mac saknar DeviceOrientationEvent helt – då kastade raden nedan ett fel och
+    // stjärnorna och klotet ritades aldrig (appens #381). Lutning lyssnas bara på där den finns.
+    const D =
+      typeof DeviceOrientationEvent === "undefined"
+        ? null
+        : (DeviceOrientationEvent as unknown as { requestPermission?: unknown });
+    if (D && typeof D.requestPermission !== "function") {
       window.addEventListener("deviceorientation", onOrient);
     }
 
