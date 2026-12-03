@@ -77,7 +77,8 @@ import ConsentBanner from "../components/ConsentBanner.astro";
     <!-- Google Tag Manager, laddas sent (#188): först när sidan laddats klart (och webbläsaren har tid
          över), eller direkt vid besökarens första klick, tangent eller scroll. Händelser som hamnar i
          dataLayer innan dess skickas när Tag Manager väl laddats, så inget tappas. window.ntGtm() laddar
-         direkt (används av mätningen när någon klickar ut till appen innan Tag Manager hunnit laddas). -->
+         direkt (används av mätningen när någon klickar ut till appen innan Tag Manager hunnit laddas).
+         Går skriptet inte att hämta (annonsblockerare, spårningsskydd) sätts window.ntGtmFailed. -->
     <script is:inline>
       (function (w, d) {
         var done = false;
@@ -88,6 +89,7 @@ import ConsentBanner from "../components/ConsentBanner.astro";
           var j = d.createElement("script");
           j.async = true;
           j.src = "https://www.googletagmanager.com/gtm.js?id=GTM-5F29GCGQ";
+          j.onerror = function () { w.ntGtmFailed = true; };
           d.head.appendChild(j);
         }
         w.ntGtm = load;
@@ -326,12 +328,14 @@ import ConsentBanner from "../components/ConsentBanner.astro";
             if (out) {
               // Tag Manager laddas sent (#188). Klickar någon ut till appen innan Tag Manager och GA4
               // (G-50RSFKTJ7Z, taggen i Tag Manager) hunnit laddas, väntar vi tills de är på plats och
-              // händelsen hunnit iväg (GA4 väntar upp till 0,5 s på samtyckesläget, se wait_for_update) – högst 2 s –
-              // innan sidan byts. Annars tappas händelsen.
+              // händelsen hunnit iväg (GA4 väntar upp till 0,5 s på samtyckesläget, se wait_for_update) innan
+              // sidan byts. Annars tappas händelsen. Är mätningen blockerad hos besökaren laddas den aldrig:
+              // gick skriptet inte att hämta (ntGtmFailed) går vi vidare direkt, och är Tag Manager inte på
+              // plats inom 0,3 s väntar vi inte längre.
               const gtm = () => window.google_tag_manager || {};
               const ready = () => !!(gtm()["GTM-5F29GCGQ"] && gtm()["G-50RSFKTJ7Z"]);
               const sameTab = !a.target || a.target === "_self";
-              if (ready() || !sameTab || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return send(out, p);
+              if (ready() || window.ntGtmFailed || !sameTab || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return send(out, p);
               e.preventDefault();
               let gone = false;
               const go = () => { if (!gone) { gone = true; location.href = a.href; } };
@@ -339,7 +343,7 @@ import ConsentBanner from "../components/ConsentBanner.astro";
               const start = Date.now();
               const wait = () => {
                 if (ready()) return send(out, { ...p, eventCallback: () => setTimeout(go, 700), eventTimeout: 1000 });
-                if (Date.now() - start > 1300) { send(out, p); return go(); }
+                if (window.ntGtmFailed || Date.now() - start > 300) { send(out, p); return go(); }
                 setTimeout(wait, 50);
               };
               wait();
