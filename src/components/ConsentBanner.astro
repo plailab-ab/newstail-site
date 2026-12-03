@@ -86,7 +86,8 @@ const t =
     try {
       stored = JSON.parse(localStorage.getItem(KEY) || "null");
     } catch (e) {}
-    const fresh = stored && stored.v === 2 && (Date.now() - Date.parse(stored.at)) / 864e5 < MAX_DAYS;
+    // Räknas om när ett val sparas (apply), så att "Kakinställningar" visar valet utan omladdning.
+    let fresh = stored && stored.v === 2 && (Date.now() - Date.parse(stored.at)) / 864e5 < MAX_DAYS;
     const open = (custom, focus) => {
       inA.checked = !!(fresh && stored.analytics);
       inM.checked = !!(fresh && stored.marketing);
@@ -102,6 +103,7 @@ const t =
         localStorage.setItem(KEY, JSON.stringify({ v: 2, analytics, marketing, at: new Date().toISOString() }));
       } catch (e) {}
       stored = { v: 2, analytics, marketing };
+      fresh = true;
       window.gtag &&
         gtag("consent", "update", {
           analytics_storage: g(analytics),
