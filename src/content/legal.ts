@@ -25,6 +25,7 @@ const SUB_SV = `<ul>
 <li><strong>Apple</strong> – notiser till iPhone. Globalt.</li>
 <li><strong>Resend</strong> – inloggnings- och påminnelsemejl. EU (Irland).</li>
 <li><strong>Stripe</strong> – betalning och kvitton. EU (Irland).</li>
+<li><strong>Sentry</strong> – tekniska felrapporter från appen och webben. Får ett användar-id och IP-adress, aldrig namn, mejladress eller innehåll. EU (Tyskland).</li>
 </ul>`;
 const SUB_EN = `<ul>
 <li><strong>Supabase</strong> – database, sign-in and audio files. EU (Stockholm).</li>
@@ -34,6 +35,7 @@ const SUB_EN = `<ul>
 <li><strong>Apple</strong> – notifications to iPhone. Global.</li>
 <li><strong>Resend</strong> – sign-in and reminder emails. EU (Ireland).</li>
 <li><strong>Stripe</strong> – payment and receipts. EU (Ireland).</li>
+<li><strong>Sentry</strong> – technical error reports from the app and the web. Receives a user id and IP address, never names, email addresses or content. EU (Germany).</li>
 </ul>`;
 
 const RET_SV = `<ul>
@@ -59,7 +61,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Integritetspolicy",
       metaTitle: "Integritetspolicy | Newstail",
       metaDescription: "Hur Newstail hanterar personuppgifter: vilka uppgifter, varför, var de lagras, hur länge och vilka underbiträden vi använder.",
-      updated: "Senast uppdaterad 12 november 2026",
+      updated: "Senast uppdaterad 3 december 2026",
       short: {
         h: "Kort version",
         items: ["Din chef ser aldrig vad du har hört.", "Ingen AI tränas på era data.", "Dina egna ämnen är privata.", "Ta bort kontot – allt försvinner."],
@@ -81,7 +83,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Privacy policy",
       metaTitle: "Privacy policy | Newstail",
       metaDescription: "How Newstail handles personal data: what we store, why, where, for how long and which sub-processors we use.",
-      updated: "Last updated 12 November 2026",
+      updated: "Last updated 3 December 2026",
       short: {
         h: "The short version",
         items: ["Your manager never sees what you've heard.", "No AI is trained on your data.", "Your own topics are private.", "Delete the account – everything goes."],
