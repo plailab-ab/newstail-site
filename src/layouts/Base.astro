@@ -45,7 +45,8 @@ import ConsentBanner from "../components/ConsentBanner.astro";
   <head>
     <meta charset="utf-8" />
     <!-- Samtycke (Google Consent Mode v2): allt nekat tills besökaren valt i samtyckesbannern
-         (ConsentBanner.astro). Måste ligga före Google Tag Manager. -->
+         (ConsentBanner.astro). Måste ligga före Google Tag Manager. window.ntConsentOk säger om
+         besökaren sagt ja till statistik eller marknadsföring – bara då laddas Tag Manager (#323). -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
@@ -60,10 +61,12 @@ import ConsentBanner from "../components/ConsentBanner.astro";
         wait_for_update: 500,
       });
       gtag("set", "ads_data_redaction", true);
+      window.ntConsentOk = false;
       // Tidigare val från samtyckesbannern (ConsentBanner.astro), högst 12 månader gammalt.
       try {
         const c = JSON.parse(localStorage.getItem("nt-consent") || "null");
         if (c && c.v === 2 && (Date.now() - Date.parse(c.at)) / 864e5 < 365) {
+          window.ntConsentOk = !!(c.analytics || c.marketing);
           const g = (x) => (x ? "granted" : "denied");
           gtag("consent", "update", {
             analytics_storage: g(c.analytics),
@@ -74,16 +77,19 @@ import ConsentBanner from "../components/ConsentBanner.astro";
         }
       } catch (e) {}
     </script>
-    <!-- Google Tag Manager, laddas sent (#188): först när sidan laddats klart (och webbläsaren har tid
-         över), eller direkt vid besökarens första klick, tangent eller scroll. Händelser som hamnar i
-         dataLayer innan dess skickas när Tag Manager väl laddats, så inget tappas. window.ntGtm() laddar
-         direkt (används av mätningen när någon klickar ut till appen innan Tag Manager hunnit laddas).
-         Går skriptet inte att hämta (annonsblockerare, spårningsskydd) sätts window.ntGtmFailed. -->
+    <!-- Google Tag Manager laddas bara efter ett ja (#323): har besökaren inte valt, eller sagt nej till
+         både statistik och marknadsföring, kontaktar webbläsaren inte Google alls. Med ett ja laddas det
+         sent (#188): först när sidan laddats klart (och webbläsaren har tid över), eller direkt vid
+         besökarens första klick, tangent eller scroll. Säger besökaren ja under besöket laddar
+         samtyckesbannern det direkt via window.ntGtm(). Händelser som hamnar i dataLayer innan dess
+         skickas när Tag Manager väl laddats, så inget tappas. window.ntGtm() laddar direkt om samtycke
+         finns (används också av mätningen när någon klickar ut till appen innan Tag Manager hunnit
+         laddas). Går skriptet inte att hämta (annonsblockerare, spårningsskydd) sätts window.ntGtmFailed. -->
     <script is:inline>
       (function (w, d) {
         var done = false;
         function load() {
-          if (done) return;
+          if (done || !w.ntConsentOk) return;
           done = true;
           w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
           var j = d.createElement("script");
@@ -322,6 +328,7 @@ import ConsentBanner from "../components/ConsentBanner.astro";
             const out = href.startsWith("https://app.newstail.io/start") ? "prova_gratis_klick"
               : href.startsWith("https://app.newstail.io/login") ? "logga_in_klick" : "";
             if (out) {
+              // Utan samtycke laddas Tag Manager aldrig (#323), så då väntar vi inte.
               // Tag Manager laddas sent (#188). Klickar någon ut till appen innan Tag Manager och GA4
               // (G-50RSFKTJ7Z, taggen i Tag Manager) hunnit laddas, väntar vi tills de är på plats och
               // händelsen hunnit iväg (GA4 väntar upp till 0,5 s på samtyckesläget, se wait_for_update) innan
@@ -331,7 +338,7 @@ import ConsentBanner from "../components/ConsentBanner.astro";
               const gtm = () => window.google_tag_manager || {};
               const ready = () => !!(gtm()["GTM-5F29GCGQ"] && gtm()["G-50RSFKTJ7Z"]);
               const sameTab = !a.target || a.target === "_self";
-              if (ready() || window.ntGtmFailed || !sameTab || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return send(out, p);
+              if (ready() || !window.ntConsentOk || window.ntGtmFailed || !sameTab || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return send(out, p);
               e.preventDefault();
               let gone = false;
               const go = () => { if (!gone) { gone = true; location.href = a.href; } };
