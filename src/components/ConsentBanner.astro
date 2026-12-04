@@ -5,6 +5,8 @@
  * Allt är nekat tills besökaren väljer. "Godkänn alla" och "Neka alla" är lika framträdande, inga
  * förvalda reglage. Valet sparas i localStorage ("nt-consent", version 2) i högst 12 månader och
  * kan ändras via "Kakinställningar" i sidfoten (data-consent-open). Standardläget sätts i Base.astro.
+ * Google Tag Manager laddas först efter ett ja till statistik eller marknadsföring (#323): ja under
+ * besöket laddar det direkt (window.ntGtm i Base.astro). Före ett val och efter nej hämtas inget från Google.
  */
 interface Props {
   lang: "sv" | "en";
@@ -112,6 +114,10 @@ const t =
           ad_personalization: g(marketing),
         });
       (window.dataLayer = window.dataLayer || []).push({ event: "samtycke", analytics: g(analytics), marketing: g(marketing) });
+      // Ja till statistik eller marknadsföring: ladda Tag Manager nu (#323). Har det redan laddats
+      // tidigare under besöket och besökaren nu säger nej, gäller nej via samtyckesläget ovan.
+      window.ntConsentOk = !!(analytics || marketing);
+      if (window.ntConsentOk && window.ntGtm) window.ntGtm();
       box.hidden = true;
     };
     if (!fresh) open(false);
