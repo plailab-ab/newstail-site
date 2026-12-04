@@ -25,6 +25,7 @@ const SUB_SV = `<ul>
 <li><strong>Apple</strong> – notiser till iPhone. Globalt.</li>
 <li><strong>Resend</strong> – inloggnings- och påminnelsemejl. EU (Irland).</li>
 <li><strong>Stripe</strong> – betalning och kvitton. EU (Irland).</li>
+<li><strong>Vercel</strong> – driver den här sajten och webbappen (app.newstail.io). Får besökarens IP-adress. Globalt.</li>
 <li><strong>Sentry</strong> – tekniska felrapporter från appen och webben. Får ett användar-id och IP-adress, aldrig namn, mejladress eller innehåll. EU (Tyskland).</li>
 </ul>`;
 const SUB_EN = `<ul>
@@ -35,6 +36,7 @@ const SUB_EN = `<ul>
 <li><strong>Apple</strong> – notifications to iPhone. Global.</li>
 <li><strong>Resend</strong> – sign-in and reminder emails. EU (Ireland).</li>
 <li><strong>Stripe</strong> – payment and receipts. EU (Ireland).</li>
+<li><strong>Vercel</strong> – runs this site and the web app (app.newstail.io). Receives the visitor's IP address. Global.</li>
 <li><strong>Sentry</strong> – technical error reports from the app and the web. Receives a user id and IP address, never names, email addresses or content. EU (Germany).</li>
 </ul>`;
 
@@ -143,7 +145,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "PUB-avtal",
       metaTitle: "PUB-avtal – personuppgiftsbiträdesavtal | Newstail",
       metaDescription: "Personuppgiftsbiträdesavtalet för Newstail: vad vi behandlar för er räkning, underbiträden, säkerhet och radering.",
-      updated: "Senast uppdaterad 3 december 2026",
+      updated: "Senast uppdaterad 4 december 2026",
       short: {
         h: "Kort version",
         items: ["Ni är ansvariga, vi är biträde.", "Vi behandlar bara för att leverera tjänsten.", "Underbiträdena står listade nedan.", "Allt raderas när ni slutar."],
@@ -162,7 +164,7 @@ export const LEGAL: Record<"privacy" | "terms" | "dpa", Record<Lang, LegalDoc>> 
       title: "Data processing agreement",
       metaTitle: "DPA – data processing agreement | Newstail",
       metaDescription: "The data processing agreement for Newstail: what we process on your behalf, sub-processors, security and deletion.",
-      updated: "Last updated 3 December 2026",
+      updated: "Last updated 4 December 2026",
       short: {
         h: "The short version",
         items: ["You are the controller, we are the processor.", "We only process to deliver the service.", "The sub-processors are listed below.", "Everything is deleted when you leave."],
